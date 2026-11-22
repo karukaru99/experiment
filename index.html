@@ -523,16 +523,15 @@ const LIKERT_LABELS = [
   ["そう", "感じる"],
   ["非常にそう", "感じる"],
 ];
-/* 7段階評定（Q3〜Q7）。配列の順番 = 画面に出る順番 = CSVの列名（q3〜q7）。
-   Q8（並べ替え）はその後に表示し、CSVでは q8_rank_order と rank_* の列に記録する */
+/* 7段階評定（Q3〜Q6）。配列の順番 = 画面に出る順番 = CSVの列名（q3〜q6）。
+   Q7（並べ替え）はその後に表示し、CSVでは q7_rank_order と rank_* の列に記録する */
 const LIKERT_QUESTIONS = [
-  {key:"q3", text:"この音は、ほかの何かによって出させられているのではなく、音を出しているもの自身が出しているように感じましたか。"},
-  {key:"q4", text:"この音を出しているものは、何らかの目的をもって音を出しているように感じましたか。"},
-  {key:"q5", text:"この音を出しているものは、周囲で何か変化が起きたとき、それに反応しそうだと感じましたか。"},
-  {key:"q6", text:"この音は、何かの声や鳴き声のように感じましたか。"},
-  {key:"q7", text:"この音を出しているものは、生き物であるように感じましたか。"},
+  {key:"q3", text:"この音を出しているものは、何らかの目的をもって音を出しているように感じましたか。"},
+  {key:"q4", text:"この音を出しているものは、周囲で何か変化が起きたとき、それに反応しそうだと感じましたか。"},
+  {key:"q5", text:"この音は、何かの声や鳴き声のように感じましたか。"},
+  {key:"q6", text:"この音を出しているものは、生き物であるように感じましたか。"},
 ];
-const RANK_DISPLAY_NO = 3 + LIKERT_QUESTIONS.length; // 並べ替え（Q8）は最後に表示する
+const RANK_DISPLAY_NO = 3 + LIKERT_QUESTIONS.length; // 並べ替え（Q7）は最後に表示する
 
 /* ========== 2. ランダム順序生成（隣接する帯域・サブタイプの重複を禁止） ========== */
 function shuffle(arr){
@@ -580,7 +579,7 @@ function generateOrder(){
 let participantId = "P" + Date.now();
 /* 実験は2つのセッションに分かれる。
    セッション1：全刺激をランダム順で提示し、Q1〜Q2（自由記述）に回答
-   セッション2：同じ全刺激を新たなランダム順で提示し、Q3〜Q8（評定・並べ替え）に回答 */
+   セッション2：同じ全刺激を新たなランダム順で提示し、Q3〜Q7（評定・並べ替え）に回答 */
 const N_SESSIONS = 2;
 const TOTAL_TRIALS = STIMULI.length * N_SESSIONS;
 let trialOrders = [generateOrder(), generateOrder()]; // [セッション1の順番, セッション2の順番]
@@ -607,7 +606,7 @@ function resetTrialBuffer(){
   state.playedFiles = []; // この試行で実際に再生されたファイル名（ブラウザが再生している音声から取得）
   state.trialStartTime = Date.now();
   state.rankOrder = shuffle(RANK_ITEMS).map(r=>r.id);
-  state.answers = {q1:"", q2:"", q3:null, q4:null, q5:null, q6:null, q7:null, q8:[]};
+  state.answers = {q1:"", q2:"", q3:null, q4:null, q5:null, q6:null, q7:[]};
 }
 
 /* ---------- 音声の事前読み込みと再生 ----------
@@ -675,7 +674,7 @@ const NATIVE_LANGUAGES = ["イタリア語","インドネシア語","英語","�
 /* 表示用：その言語自身での名前を併記する（CSVに記録されるのは日本語名のみ） */
 const LANGUAGE_ENDONYMS = {"イタリア語":"Italiano","インドネシア語":"Bahasa Indonesia","英語":"English","韓国語":"한국어","スペイン語":"Español","タイ語":"ไทย","中国語":"中文","ドイツ語":"Deutsch","日本語":"","フランス語":"Français","ベトナム語":"Tiếng Việt","ポルトガル語":"Português","ロシア語":"Русский"};
 let nativeLanguage = ""; // CSVの native_language 列に入る
-const STORAGE_KEY = "sound_experiment_progress_v13"; // 刺激セットを変えたら番号を上げる
+const STORAGE_KEY = "sound_experiment_progress_v14"; // 刺激セットを変えたら番号を上げる
 function storageGet(){
   try{ const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; }
   catch(e){ return null; }
@@ -833,7 +832,7 @@ function renderAgree(wrap){
     <p>実験では、お持ちの端末とヘッドホンを使って、短い音を聞いていただきます。音を聞くごとに、その音の印象について質問にお答えください。</p>
     <ul style="list-style:none; padding-left:0; margin:0 0 14px;">
       <li style="margin-bottom:6px;"><strong>セッション1</strong>　Q1〜Q2：自由記述</li>
-      <li><strong>セッション2</strong>　Q3〜Q7：7段階評定、Q8：5つの選択肢の並べ替え（順位づけ）</li>
+      <li><strong>セッション2</strong>　Q3〜Q6：7段階評定、Q7：5つの選択肢の並べ替え（順位づけ）</li>
     </ul>
     <p>正解・不正解はありませんので、感じたままにお答えください。全体の所要時間は約50〜60分です。</p>
     <p>回答いただいた内容は研究データとして使用します。個人を特定できる情報は集めず、結果は統計的にまとめて学会や論文などで発表します。</p>
@@ -1042,8 +1041,8 @@ function renderSessionIntro(wrap){
       <p style="margin:0 0 6px;"><strong>セッション2について</strong></p>
       <p style="margin:0 0 10px;">セッション2では、あなたは未知の場所を訪れた調査員です。<br>そこでは、何が出しているのかわからない音がいくつも聞こえてきます。<br>これから流れる音について、どのようなものが音を出しているのかを自由に想像しながら、音から受けた印象をもとに、以下の質問にお答えください。<br>音を出しているものがはっきりと思い浮かばなくても構いません。</p>
       <ul style="margin:0; padding-left:1.2em;">
-        <li>Q3〜Q7：7段階評定</li>
-        <li>Q8：5つの選択肢の並べ替え（順位づけ）</li>
+        <li>Q3〜Q6：7段階評定</li>
+        <li>Q7：5つの選択肢の並べ替え（順位づけ）</li>
       </ul>
     </div>
     <div class="btn-row">
@@ -1096,7 +1095,7 @@ function renderTrial(wrap){
   const item = curOrder()[state.trialIndex];
   const isLast = state.part === N_SESSIONS && state.trialIndex === STIMULI.length-1;
   const showFree = state.part === 1;    // セッション1：Q1〜Q2
-  const showRating = state.part === 2;  // セッション2：Q3〜Q8
+  const showRating = state.part === 2;  // セッション2：Q3〜Q7
   const items = state.rankOrder.map(id => RANK_ITEMS.find(r=>r.id===id));
 
   wrap.innerHTML = `
@@ -1217,11 +1216,11 @@ function renderTrial(wrap){
     });
   });
 
-  /* Q8: 5つの選択肢すべてを順位づけする
+  /* Q7: 5つの選択肢すべてを順位づけする
      （クリックで選択 → ドラッグ&ドロップ または ▲▼ で並べ替え、✕ で取り消し） */
   const list = wrap.querySelector("#rank-list");
   const pool = wrap.querySelector("#rank-pool");
-  let selected = state.answers.q8.slice(); // 選択済みid（1位から順）
+  let selected = state.answers.q7.slice(); // 選択済みid（1位から順）
   let dragEl = null;
 
   function renderRankList(){
@@ -1331,7 +1330,7 @@ function renderTrial(wrap){
       state.answers.q2 = wrap.querySelector("#q2").value.trim();
     }
     if(showRating){
-      state.answers.q8 = selected.slice();
+      state.answers.q7 = selected.slice();
       LIKERT_QUESTIONS.forEach(q=>{
         const checked = wrap.querySelector(`input[name="${q.key}"]:checked`);
         state.answers[q.key] = checked ? parseInt(checked.value, 10) : null;
@@ -1371,9 +1370,8 @@ function finishTrial(){
     q4: state.answers.q4,
     q5: state.answers.q5,
     q6: state.answers.q6,
-    q7: state.answers.q7,
-    q8_rank_order: state.answers.q8.join(">"),
-    ...rankColumns(state.answers.q8),
+    q7_rank_order: state.answers.q7.join(">"),
+    ...rankColumns(state.answers.q7),
     is_test_skip: false,
     session: state.part,
     attempt: state.attempt,
@@ -1465,7 +1463,7 @@ const CSV_HEADERS = [
   ...SESSION_META.map(k=>"s1_"+k),
   "q1","q2",
   ...SESSION_META.map(k=>"s2_"+k),
-  "q3","q4","q5","q6","q7","q8_rank_order","rank_living","rank_machine","rank_instrument","rank_object","rank_nature",
+  "q3","q4","q5","q6","q7_rank_order","rank_living","rank_machine","rank_instrument","rank_object","rank_nature",
 ];
 function buildWideRows(rowsData){
   const byFile = {};
@@ -1482,7 +1480,7 @@ function buildWideRows(rowsData){
     if(r.session === 1){
       row.q1 = r.q1; row.q2 = r.q2;
     } else {
-      ["q3","q4","q5","q6","q7","q8_rank_order","rank_living","rank_machine","rank_instrument","rank_object","rank_nature"].forEach(k=>{ row[k] = r[k]; });
+      ["q3","q4","q5","q6","q7_rank_order","rank_living","rank_machine","rank_instrument","rank_object","rank_nature"].forEach(k=>{ row[k] = r[k]; });
     }
   });
   return Object.values(byFile);
@@ -1509,8 +1507,8 @@ function csvEscape(val){
 }
 
 /* ========== 5. 隠しショートカット（動作テスト用） ==========
-   Ctrl + Alt + Shift + N を押すと、現在の試行を回答なし（Q1〜Q8は空欄）で記録したうえで
-   次の試行へ進む（Q1〜Q8は空欄で記録）。結果CSVの出力形式や再生の動作確認に使える。
+   Ctrl + Alt + Shift + N を押すと、現在の試行を回答なし（Q1〜Q7は空欄）で記録したうえで
+   次の試行へ進む（Q1〜Q7は空欄で記録）。結果CSVの出力形式や再生の動作確認に使える。
    （本番でデータを集める前には必ずページを再読み込みしてください。
     スキップした行には is_test_skip = true が付くので後で見分けられます。） */
 function skipToNextTrial(){
@@ -1547,11 +1545,11 @@ function skipToNextTrial(){
     replay_count: state.replayCount,
     played_file: (state.playedFiles || []).join("|"),
     trial_duration_ms: Date.now() - state.trialStartTime,
-    // スキップした試行は回答なし：Q1〜Q8はすべて空欄で記録する
+    // スキップした試行は回答なし：Q1〜Q7はすべて空欄で記録する
     q1: "", q2: "",
-    q8_rank_order: "",
+    q7_rank_order: "",
     ...rankColumns([]),
-    q3: null, q4: null, q5: null, q6: null, q7: null,
+    q3: null, q4: null, q5: null, q6: null,
     is_test_skip: true,
     session: state.part,
     attempt: state.attempt,
