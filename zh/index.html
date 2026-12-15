@@ -1040,7 +1040,7 @@ function renderSessionIntro(wrap){
     <p>请在这里稍作休息。准备好后，请点击下方按钮开始第2部分。</p>
     <div style="background:var(--accent-soft); border-radius:var(--radius); padding:16px 18px; margin:18px 0;">
       <p style="margin:0 0 6px;"><strong>关于第2部分</strong></p>
-      <p style="margin:0 0 10px;">在第2部分中，你是一名来到未知地方的调查员。<br>在那里，可以听到许多不知道由什么发出的声音。<br>对于接下来播放的声音，请自由想象是什么样的东西在发出声音，并根据你从声音中得到的印象，回答以下问题。<br>即使想不出具体是什么东西在发声也没关系。</p>
+      <p style="margin:0 0 10px;">在第2部分中，你是一名来到未知地方的调查员。<br>在那里，可以听到许多不知道由什么发出的声音。<br>对于接下来播放的声音，请自由想象是什么样的事物在发出声音，并根据你从声音中得到的印象，回答以下问题。<br>即使想不出具体是什么事物在发声也没关系。</p>
       <ul style="margin:0; padding-left:1.2em;">
         <li>Q3〜Q6：7级评分</li>
         <li>Q7：对5个选项排序</li>
@@ -1115,7 +1115,7 @@ function renderTrial(wrap){
     <div class="q-block" ${showFree ? "" : "hidden"}>
       <h2 class="q-title">Q1. 这个声音让你联想到了什么吗？<span class="req-mark">*</span></h2>
       <p class="q-guide">可以是词语，也可以是短句。请把想到的全部写下来。</p>
-      <p class="q-note">如果有难以用中文表达的词语或句子，也可以用英语或母语书写。</p>
+      <p class="q-note">如果有难以用中文表达的词语或句子，也可以用其他语言书写。</p>
       <textarea id="q1" placeholder="请自由填写">${escapeHtml(state.answers.q1||"")}</textarea>
       <div class="warn" id="warn-q1"></div>
     </div>
@@ -1123,7 +1123,7 @@ function renderTrial(wrap){
     <div class="q-block" ${showFree ? "" : "hidden"}>
       <h2 class="q-title">Q2. 你觉得这个声音表现了某种动作或变化吗？<span class="req-mark">*</span></h2>
       <p class="q-guide">如果有这种感觉，请写下你认为是怎样的动作。<br>如果没有这种感觉，请填写“没有感觉到”。</p>
-      <p class="q-note">如果有难以用中文表达的词语或句子，也可以用英语或母语书写。</p>
+      <p class="q-note">如果有难以用中文表达的词语或句子，也可以用其他语言书写。</p>
       <textarea id="q2" placeholder="请自由填写">${escapeHtml(state.answers.q2||"")}</textarea>
       <div class="warn" id="warn-q2"></div>
     </div>
@@ -1146,7 +1146,7 @@ function renderTrial(wrap){
     `).join("")}
 
     <div class="q-block" ${showRating ? "" : "hidden"}>
-      <h2>Q${RANK_DISPLAY_NO}. 请将以下5项，按照你认为与发出这个声音的东西接近的程度排序。<span class="req-mark">*</span></h2>
+      <h2>Q${RANK_DISPLAY_NO}. 请将以下5项，按照你认为与发出这个声音的事物接近的程度排序。<span class="req-mark">*</span></h2>
       <p class="sub">请按照你认为接近的顺序依次点击下方选项，点击的顺序即为第1〜5名。<br>可以拖动或用 ▲▼ 按钮调整顺序，点击 ✕ 可取消选择。</p>
       <div class="rank-label">选项</div>
       <div class="rank-pool" id="rank-pool">
