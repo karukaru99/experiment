@@ -775,7 +775,7 @@ function renderResume(wrap){
       <div class="sub">最后保存：${escapeHtml(when)}</div>
     </div>
     ${canResume
-      ? `<p>如果是本人继续作答，请点击“继续作答”。<br>确认音量后，将从第${next.part}部分的第${next.trialIndex+1}题开始继续。</p>`
+      ? `<p>如果是本人继续作答，请点击“继续作答”。确认音量后，将从第${next.part}部分的第${next.trialIndex+1}题开始继续。</p>`
       : `<p class="warn">部分记录无法读取，因此无法继续。请先保存已完成部分的数据，然后从头开始。</p>`}
     <div class="btn-row" style="justify-content:space-between; flex-wrap:wrap;">
       <button id="btn-start-over">作为其他参与者从头开始</button>
@@ -806,7 +806,7 @@ function renderStartOver(wrap){
   const sp = savedProgress;
   wrap.innerHTML = `
     <h1>从头开始之前</h1>
-    <p>将删除上次的记录（参与者ID：${escapeHtml(String(sp.participantId))}，${progressText(sp.results.length)} 题已完成）。<br>删除后无法恢复。如有需要，请先下载已完成部分的数据。</p>
+    <p>将删除上次的记录（参与者ID：${escapeHtml(String(sp.participantId))}，${progressText(sp.results.length)} 题已完成）。删除后无法恢复。如有需要，请先下载已完成部分的数据。</p>
     <div class="btn-row" style="justify-content:space-between; flex-wrap:wrap;">
       <button id="btn-dl-partial">下载已完成部分的数据</button>
       <button class="btn-primary" id="btn-clear" style="background:var(--danger); border-color:var(--danger);">删除记录并从头开始</button>
@@ -838,7 +838,7 @@ function renderAgree(wrap){
     <p>答案没有对错之分，请按照您的真实感受作答。全部所需时间约为50〜60分钟。</p>
     <p>您的回答将作为研究数据使用。本研究不收集任何可识别个人身份的信息，结果将经过统计汇总后在学术会议或论文中发表。</p>
     <p>您可以随时中途停止实验，停止参与不会给您带来任何不利影响。另外，如果听声音时感到疲劳或不适，请不要勉强，可以休息或中止实验。</p>
-    <p>由于本次实验使用您自己的设备，无法完全统一所使用的设备和环境。请尽量在安静的地方佩戴耳机参加，感谢您的配合。<br>另外，手机可能无法输出足够的音量，请尽量使用电脑参加。</p>
+    <p>由于本次实验使用您自己的设备，无法完全统一所使用的设备和环境。请尽量在安静的地方佩戴耳机参加，感谢您的配合。另外，手机可能无法输出足够的音量，请尽量使用电脑参加。</p>
     <label class="agree-box" id="agree-box">
       <input type="checkbox" id="agree-checkbox">
       <span>我已理解以上内容，并自愿同意参加本实验。</span>
@@ -953,7 +953,7 @@ function renderPreload(wrap){
     }
     console.error("読み込めなかったファイル", errors.map(r=>r.file));
     wrap.querySelector("#preload-error").innerHTML = `
-      <p class="warn" style="font-size:.95rem;">部分声音文件（${errors.length}个）无法加载。<br>请刷新页面后重试。如果问题仍未解决，请联系实验者。</p>
+      <p class="warn" style="font-size:.95rem;">部分声音文件（${errors.length}个）无法加载。请刷新页面后重试。如果问题仍未解决，请联系实验者。</p>
       <p class="sub" style="font-size:.8rem;">${errors.map(r=>escapeHtml(r.file)).join("<br>")}</p>
       <div class="btn-row"><button class="btn-primary" id="btn-reload">刷新页面</button></div>
     `;
@@ -964,8 +964,8 @@ function renderPreload(wrap){
 function renderPractice(wrap){
   wrap.innerHTML = `
     <h2>音量确认</h2>
-    ${state.attempt > 1 ? `<p style="background:var(--accent-soft); border-radius:8px; padding:10px 14px;">请使用与中断前相同的设备，并确认音量与上次相同。<br>确认后，将从第${state.part}部分的第${state.trialIndex+1}题开始继续。</p>` : ""}
-    <p>实验开始前，请调整耳机的音量。<br>请分别播放下面的3个声音，确认每个声音都能轻松听清，音量既不过大也不过小。<br>调整好音量后，在实验结束前请不要再改变。</p>
+    ${state.attempt > 1 ? `<p style="background:var(--accent-soft); border-radius:8px; padding:10px 14px;">请使用与中断前相同的设备，并确认音量与上次相同。确认后，将从第${state.part}部分的第${state.trialIndex+1}题开始继续。</p>` : ""}
+    <p>实验开始前，请调整耳机的音量。请分别播放下面的3个声音，确认每个声音都能轻松听清，音量既不过大也不过小。调整好音量后，在实验结束前请不要再改变。</p>
     <div class="cal-grid">
       ${CALIBRATION_TONES.map((t,i)=>`
         <div class="cal-card" data-cal-card="${i}">
@@ -1040,7 +1040,7 @@ function renderSessionIntro(wrap){
     <p>请在这里稍作休息。准备好后，请点击下方按钮开始第2部分。</p>
     <div style="background:var(--accent-soft); border-radius:var(--radius); padding:16px 18px; margin:18px 0;">
       <p style="margin:0 0 6px;"><strong>关于第2部分</strong></p>
-      <p style="margin:0 0 10px;">在第2部分中，你是一名来到未知地方的调查员。<br>在那里，可以听到许多不知道由什么发出的声音。<br>对于接下来播放的声音，请自由想象是什么样的事物在发出声音，并根据你从声音中得到的印象，回答以下问题。<br>即使想不出具体是什么事物在发声也没关系。</p>
+      <p style="margin:0 0 10px;">在第2部分中，你是一名来到未知地方的调查员。在那里，可以听到许多不知道由什么发出的声音。对于接下来播放的声音，请自由想象是什么样的事物在发出声音，并根据你从声音中得到的印象，回答以下问题。即使想不出具体是什么事物在发声也没关系。</p>
       <ul style="margin:0; padding-left:1.2em;">
         <li>Q3〜Q6：7级评分</li>
         <li>Q7：对5个选项排序</li>
