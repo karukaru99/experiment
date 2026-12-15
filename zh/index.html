@@ -339,6 +339,7 @@
     .likert-num{width:1.2em; text-align:center;}
     .likert-text{font-size:.9rem; text-align:left;}
     .likert-text .lk{display:inline;}
+    .likert-text .lk-empty{display:none;}
     .likert-col:has(input:checked){border-color:var(--accent);}
     /* 並べ替え：スマホではドラッグできないので取っ手を隠し、項目名を1行に収める */
     #app{padding:20px 12px 60px;}
@@ -518,9 +519,9 @@ const LIKERT_LABELS = [
   ["完全不", "这样觉得"],
   ["不", "这样觉得"],
   ["不太", "这样觉得"],
-  ["难以", "判断"],
+  ["", "难以判断"],
   ["有点", "这样觉得"],
-  ["这样", "觉得"],
+  ["", "这样觉得"],
   ["非常", "这样觉得"],
 ];
 /* 7段階評定（Q3〜Q6）。配列の順番 = 画面に出る順番 = CSVの列名（q3〜q6）。
@@ -1137,7 +1138,7 @@ function renderTrial(wrap){
             <label class="likert-col">
               <input type="radio" name="${q.key}" value="${v}" ${state.answers[q.key]===v?"checked":""}>
               <span class="likert-num">${v}</span>
-              <span class="likert-text"><span class="lk">${LIKERT_LABELS[v-1][0]}</span><span class="lk">${LIKERT_LABELS[v-1][1]}</span></span>
+              <span class="likert-text">${LIKERT_LABELS[v-1][0] ? `<span class="lk">${LIKERT_LABELS[v-1][0]}</span>` : `<span class="lk lk-empty">&nbsp;</span>`}<span class="lk">${LIKERT_LABELS[v-1][1]}</span></span>
             </label>
           `).join("")}
         </div>
